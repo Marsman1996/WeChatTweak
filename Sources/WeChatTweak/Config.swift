@@ -27,11 +27,13 @@ struct Config: Decodable {
         let arch: Arch
         let addr: UInt64
         let asm: Data
+        let expected: [Data]?
 
         private enum CodingKeys: CodingKey {
             case arch
             case addr
             case asm
+            case expected
         }
 
         init(from decoder: any Decoder) throws {
@@ -59,27 +61,40 @@ struct Config: Decodable {
                 }
                 return value
             }()
+            if container.contains(.expected), try !container.decodeNil(forKey: .expected) {
+                let values: [String]
+                if let hex = try? container.decode(String.self, forKey: .expected) {
+                    values = [hex]
+                } else {
+                    values = try container.decode([String].self, forKey: .expected)
+                }
+                let bytes = values.compactMap { Data(hex: $0) }
+                let patchLength = asm.count
+                guard !bytes.isEmpty, bytes.count == values.count,
+                      bytes.allSatisfy({ $0.count == patchLength && !$0.isEmpty }) else {
+                    throw DecodingError.dataCorruptedError(
+                        forKey: .expected,
+                        in: container,
+                        debugDescription: "Expected bytes must match the patch length."
+                    )
+                }
+                expected = bytes
+            } else {
+                expected = nil
+            }
         }
     }
 
     struct Target: Decodable {
         let identifier: String
+        let file: String?
         let entries: [Entry]
-
-        private enum CodingKeys: CodingKey {
-            case identifier
-            case entries
-        }
-
-        init(from decoder: any Decoder) throws {
-            let container = try decoder.container(keyedBy: CodingKeys.self)
-            self.identifier = try container.decode(String.self, forKey: .identifier)
-            self.entries = try container.decode([Entry].self, forKey: .entries)
-        }
     }
 
     let version: String
     let targets: [Target]
+    let revokeTip: Target?
+    let revokeHighlight: Target?
 
     static func load(url: URL) async throws -> [Config] {
         if url.isFileURL {

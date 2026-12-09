@@ -303,5 +303,226 @@
         ]
       }
     ]
+  },
+  {
+    "version": "270416",
+    "targets": [
+      {
+        "identifier": "revoke",
+        "file": "Contents/Resources/wechat.dylib",
+        "entries": [
+          {
+            "arch": "arm64",
+            "addr": "4276ac8",
+            "asm": "00008052C0035FD6",
+            "expected": "F44FBEA9FD7B01A9"
+          },
+          {
+            "arch": "x86_64",
+            "addr": "49c4170",
+            "asm": "31C0C3"
+          },
+          {
+            "arch": "arm64",
+            "addr": "4667638",
+            "asm": "60E600F9",
+            "expected": [
+              "7FE600F9",
+              "72bae616"
+            ]
+          },
+          {
+            "arch": "arm64",
+            "addr": "5efe88",
+            "asm": "003041f9",
+            "expected": "6898e817"
+          },
+          {
+            "arch": "arm64",
+            "addr": "5efeb8",
+            "asm": "82420991",
+            "expected": "7698e897"
+          }
+        ]
+      },
+      {
+        "identifier": "startUpdater",
+        "file": "Contents/Resources/wechat.dylib",
+        "entries": [
+          {
+            "arch": "arm64",
+            "addr": "283294",
+            "asm": "00008052C0035FD6"
+          },
+          {
+            "arch": "x86_64",
+            "addr": "2c7a10",
+            "asm": "31C0C3"
+          }
+        ]
+      },
+      {
+        "identifier": "checkForUpdates",
+        "file": "Contents/Resources/wechat.dylib",
+        "entries": [
+          {
+            "arch": "arm64",
+            "addr": "2851d8",
+            "asm": "00008052C0035FD6"
+          },
+          {
+            "arch": "x86_64",
+            "addr": "2ca180",
+            "asm": "31C0C3"
+          }
+        ]
+      },
+      {
+        "identifier": "startBackgroundUpdatesCheck",
+        "file": "Contents/Resources/wechat.dylib",
+        "entries": [
+          {
+            "arch": "arm64",
+            "addr": "285448",
+            "asm": "00008052C0035FD6"
+          },
+          {
+            "arch": "x86_64",
+            "addr": "2ca4b0",
+            "asm": "31C0C3"
+          }
+        ]
+      },
+      {
+        "identifier": "enableAutoUpdate",
+        "file": "Contents/Resources/wechat.dylib",
+        "entries": [
+          {
+            "arch": "arm64",
+            "addr": "2857ec",
+            "asm": "00008052C0035FD6"
+          },
+          {
+            "arch": "x86_64",
+            "addr": "2ca970",
+            "asm": "31C0C3"
+          }
+        ]
+      },
+      {
+        "identifier": "automaticallyDownloadsUpdates",
+        "file": "Contents/Resources/wechat.dylib",
+        "entries": [
+          {
+            "arch": "arm64",
+            "addr": "28ef18",
+            "asm": "00008052C0035FD6"
+          },
+          {
+            "arch": "x86_64",
+            "addr": "2d6670",
+            "asm": "31C0C3"
+          }
+        ]
+      },
+      {
+        "identifier": "canCheckForUpdate",
+        "file": "Contents/Resources/wechat.dylib",
+        "entries": [
+          {
+            "arch": "arm64",
+            "addr": "28ef28",
+            "asm": "00008052C0035FD6"
+          },
+          {
+            "arch": "x86_64",
+            "addr": "2d6690",
+            "asm": "31C0C3"
+          }
+        ]
+      }
+    ],
+    "revokeTip": {
+      "identifier": "revoke",
+      "file": "Contents/Resources/wechat.dylib",
+      "entries": [
+        {
+          "arch": "arm64",
+          "addr": "4276ac8",
+          "asm": "F44FBEA9FD7B01A9",
+          "expected": "00008052C0035FD6"
+        },
+        {
+          "arch": "x86_64",
+          "addr": "49c4170",
+          "asm": "31C0C3"
+        },
+        {
+          "arch": "arm64",
+          "addr": "4667638",
+          "asm": "7FE600F9",
+          "expected": [
+            "60E600F9",
+            "72bae616"
+          ]
+        },
+        {
+          "arch": "arm64",
+          "addr": "5efe88",
+          "asm": "003041f9",
+          "expected": "6898e817"
+        },
+        {
+          "arch": "arm64",
+          "addr": "5efeb8",
+          "asm": "82420991",
+          "expected": "7698e897"
+        }
+      ]
+    },
+    "revokeHighlight": {
+      "identifier": "revoke",
+      "file": "Contents/Resources/wechat.dylib",
+      "entries": [
+        {
+          "arch": "arm64",
+          "addr": "4276ac8",
+          "asm": "F44FBEA9FD7B01A9",
+          "expected": "00008052C0035FD6"
+        },
+        {
+          "arch": "x86_64",
+          "addr": "49c4170",
+          "asm": "31C0C3"
+        },
+        {
+          "arch": "arm64",
+          "addr": "16000",
+          "asm": "000100b489f004902a0080d22b012af86b19409229210091290d0b8b20fd9fc87fe600f9864519158b1a41f9cb0200b46c0140f98da904b0ad611b919f010deb210200546bd940f9eb0100b489f004902afddfc88a0100b40d1080d25f010deb4a318d9a292100912cfddfc89f010bebe0000054292100914a05007161ffff5401000014003041f981671714846717148b1a41f9cb0200b46c0140f98da904b0ad611b919f010deb210200546bd940f9eb0100b489f004902afddfc88a0100b40d1080d25f010deb4a318d9a292100912cfddfc89f010bebe0000054292100914a05007161ffff540100001482420991c0035fd642000010c0035fd6010000000058ffff00d900300000",
+          "expected": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "arch": "arm64",
+          "addr": "4667638",
+          "asm": "72bae616",
+          "expected": [
+            "60e600f9",
+            "7fe600f9"
+          ]
+        },
+        {
+          "arch": "arm64",
+          "addr": "5efe88",
+          "asm": "6898e817",
+          "expected": "003041f9"
+        },
+        {
+          "arch": "arm64",
+          "addr": "5efeb8",
+          "asm": "7698e897",
+          "expected": "82420991"
+        }
+      ]
+    }
   }
 ]

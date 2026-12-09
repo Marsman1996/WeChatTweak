@@ -18,7 +18,7 @@ extension Tweak {
 
         mutating func run() async throws {
             print("------ Current version ------")
-            print(try await Command.version(app: options.app) ?? "unknown")
+            print(try Command.version(app: options.app) ?? "unknown")
             print("------ Supported versions ------")
             try await Config.load(url: options.config).forEach({ print($0.version) })
             Darwin.exit(EXIT_SUCCESS)
@@ -34,9 +34,21 @@ extension Tweak {
         @OptionGroup
         var options: Tweak.Options
 
+        @Flag(inversion: .prefixedNo, help: "Show WeChat’s recall notice by default on supported Apple Silicon builds.")
+        var revokeTip: Bool?
+
+        @Flag(help: "Show the recall notice and highlight recalled text messages on supported Apple Silicon builds.")
+        var revokeHighlight = false
+
+        func validate() throws {
+            if revokeHighlight && revokeTip == false {
+                throw ValidationError("--revoke-highlight requires recall notices.")
+            }
+        }
+
         mutating func run() async throws {
             print("------ Version ------")
-            let version = try await Command.version(app: options.app)
+            let version = try Command.version(app: options.app)
             print("WeChat version: \(version ?? "unknown")")
 
             print("------ Config ------")
@@ -45,16 +57,33 @@ extension Tweak {
             }
             print("Matched config: \(config)")
 
+            var targets = config.targets
+            #if arch(arm64)
+            let recallTarget = revokeHighlight ? config.revokeHighlight : config.revokeTip
+            if revokeTip != false,
+               let recallTarget,
+               let index = targets.firstIndex(where: { $0.identifier == recallTarget.identifier }) {
+                targets[index] = recallTarget
+            } else if revokeHighlight || revokeTip == true {
+                throw ValidationError("The requested recall mode is unavailable for this WeChat build.")
+            }
+            #else
+            if revokeHighlight || revokeTip == true {
+                throw ValidationError("The requested recall mode requires the arm64 build of wechattweak.")
+            }
+            #endif
+
             print("------ Patch ------")
-            try await Command.patch(
+            let modifiedBinaries = try Command.patch(
                 app: options.app,
-                config: config
+                targets: targets
             )
             print("Done!")
 
             print("------ Resign ------")
-            try await Command.resign(
-                app: options.app
+            try Command.resign(
+                app: options.app,
+                modifiedBinaries: modifiedBinaries
             )
             print("Done!")
 
